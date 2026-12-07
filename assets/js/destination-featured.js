@@ -21,6 +21,7 @@
         },
         kenya7: {
             title: "7 Days Kenya Wildlife Safari",
+            days: 7,
             price: "$2,285",
             image: "lion surrounded .avif",
             href: "7-days-kenya-wildlife-safari.html",
@@ -36,6 +37,7 @@
         },
         kenyaCamping6: {
             title: "6 Days Kenya Budget 4x4 Camping Group Safari",
+            days: 6,
             price: "$1,950",
             image: "potraitg1.avif",
             href: "6-days-kenya-budget-camping-group.html",
@@ -59,6 +61,7 @@
         },
         luxury8: {
             title: "8 Days Kenya Luxury Lodge Safari",
+            days: 8,
             price: "$4,850",
             image: "potraitc1.avif",
             href: "8-days-kenya-luxury-lodge-safari.html",
@@ -66,6 +69,7 @@
         },
         essence10: {
             title: "The Essence of Kenya: 10 Days of Luxury Safari & Adventure",
+            days: 10,
             price: "$5,650",
             image: "PotraitElephants.jpg",
             href: "10-days-essence-of-kenya.html",
@@ -73,13 +77,15 @@
         },
         tanzania7: {
             title: "7 Days Kenya & Tanzania Safari",
-            price: "$3,550",
+            days: 7,
+            price: "$1,450",
             image: "lion surrounded .avif",
             href: "7-days-kenya-tz-safari.html",
             description: "Experience the Serengeti, Ngorongoro Crater and Masai Mara on one journey."
         },
         circuit12: {
             title: "12 Days Kenya & Tanzania Circuit Group Safari",
+            days: 12,
             price: "$4,847",
             image: "p3.jpg",
             href: "12-days-kenya-tanzania-circuit.html",
@@ -87,6 +93,7 @@
         },
         classic11: {
             title: "11 Days Kenya & Tanzania Classic Mid-Range Jeep Safari",
+            days: 11,
             price: "$4,290",
             image: "p7.jpg",
             href: "11-days-kenya-tanzania-classic-mid-range-jeep-safari.html",
@@ -94,6 +101,7 @@
         },
         kenya13: {
             title: "13-Day Kenya & Tanzania 4x4 Jeep Safari",
+            days: 13,
             price: "$6,180",
             image: "p6.jpg",
             href: "13-days-kenya-tanzania-4x4-jeep-safari.html",
@@ -109,6 +117,7 @@
         },
         highlights7: {
             title: "7-Day Highlights of Kenya: 4x4 Safari Adventure",
+            days: 7,
             price: "$3,780",
             image: "PotraitH1.avif",
             href: "7-day-highlights-of-kenya.html",
@@ -132,6 +141,7 @@
         },
         bigFive6: {
             title: "Kenya's Big 5 Adventure: 6-Day 4x4 Safari Tour",
+            days: 6,
             price: "$2,380",
             image: "p5.jpg",
             href: "6-days-kenya-big-5-adventure-4x4-safari.html",
@@ -260,18 +270,18 @@
     }
 
     function offerLabel(trip) {
-        if (!Number.isFinite(trip.days) || trip.days >= 6) return esc(trip.priceLabel || ("From " + trip.price + " per person"));
+        if (!Number.isFinite(trip.days) || trip.days < 6) return esc(trip.priceLabel || ("From " + trip.price + " per person"));
         var formatSale = function (amount) {
             var discounted = Math.round(amount * 90) / 100;
             var money = function (value) {
                 return "$" + value.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 });
             };
-            return "<del>" + money(amount) + "</del> " + money(discounted);
+            return "<del>" + money(amount) + "</del> <span class=\"ep-destination-sale-price\">" + money(discounted) + "</span>";
         };
         var rates = trip.seasonalPrices
             ? trip.seasonalPrices.map(function (season) { return esc(season[0]) + ": " + formatSale(season[1]); }).join(" · ")
             : formatSale(Number(String(trip.price).replace(/[^0-9.]/g, "")));
-        return "10% off for enquiries by 30 June 2027 · " + rates + " per person";
+        return "10% off · enquire by 30 June 2027 · " + rates + " per person";
     }
 
     var base = document.body.getAttribute("data-base") || "../";

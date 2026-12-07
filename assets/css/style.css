@@ -452,6 +452,24 @@ section {
     margin: 0;
 }
 
+.tour-footer h4 del {
+    color: #777f78;
+    font-size: .72em;
+    font-weight: 500;
+}
+
+.tour-footer .ep-home-sale-amount,
+.trip-finder-match .ep-home-sale-amount,
+.ep-pick-price .ep-sale-amount {
+    color: #c62828;
+}
+
+.tour-footer .ep-home-discount-terms {
+    margin-top: 4px;
+    color: #777f78;
+    font-size: 11px;
+}
+
 .tour-footer > div:first-child > small:nth-of-type(2) {
     margin-top: 5px;
 }
@@ -4309,6 +4327,8 @@ textarea:focus {
     font-size: 1.1rem;
     white-space: nowrap;
 }
+
+.ep-pick-price .ep-sale-amount { color: #c62828; }
 
 .ep-pick-price del {
     margin-right: 5px;

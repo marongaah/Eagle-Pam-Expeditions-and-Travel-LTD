@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initHomeDestinationCarousel();
     initHomeCardNavigation();
     initHomeTripFinder();
+    initHomeDiscounts();
 
 });
 
@@ -646,10 +647,15 @@ function initHomeTripFinder() {
             const details = document.createElement("span");
             const tripDays = Number(card.dataset.tripDays);
             const listedPrice = Number(card.dataset.tripPrice);
-            const displayedPrice = tripDays < 6 && listedPrice > 0
-                ? `$${(Math.round(listedPrice * 90) / 100).toLocaleString("en-US", { minimumFractionDigits: listedPrice * 0.9 % 1 ? 2 : 0, maximumFractionDigits: 2 })} · 10% off for enquiries by 30 June 2027`
-                : card.querySelector(".tour-footer h4")?.textContent.trim() || "See itinerary";
-            details.textContent = `${tripDays} days · From ${displayedPrice} per person`;
+            details.append(`${tripDays} days · From `);
+            if (tripDays >= 6 && listedPrice > 0) {
+                const discountedPrice = document.createElement("strong");
+                discountedPrice.className = "ep-home-sale-amount";
+                discountedPrice.textContent = `$${(Math.round(listedPrice * 90) / 100).toLocaleString("en-US", { minimumFractionDigits: listedPrice * 0.9 % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+                details.append(discountedPrice, " · 10% off for enquiries by 30 June 2027 per person");
+            } else {
+                details.append(card.querySelector(".tour-footer h4")?.textContent.trim() || "See itinerary", " per person");
+            }
 
             const arrow = document.createElement("i");
             arrow.className = "fa-solid fa-arrow-right";
@@ -660,6 +666,34 @@ function initHomeTripFinder() {
         });
 
         results.replaceChildren(heading, list);
+    });
+}
+
+function initHomeDiscounts() {
+    document.querySelectorAll(".tour-card[data-trip-days][data-trip-price]").forEach((card) => {
+        const days = Number(card.dataset.tripDays);
+        const listedPrice = Number(card.dataset.tripPrice);
+        const priceHeading = card.querySelector(".tour-footer h4");
+        if (days < 6 || !Number.isFinite(listedPrice) || listedPrice <= 0 || !priceHeading) return;
+
+        const formatPrice = (amount) => "$" + amount.toLocaleString("en-US", {
+            minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+            maximumFractionDigits: 2
+        });
+        const original = document.createElement("del");
+        original.textContent = priceHeading.textContent.trim();
+        const discounted = document.createElement("span");
+        discounted.className = "ep-home-sale-amount";
+        discounted.textContent = formatPrice(Math.round(listedPrice * 90) / 100);
+        priceHeading.replaceChildren(original, discounted);
+
+        const priceDetails = priceHeading.parentElement;
+        if (priceDetails && !priceDetails.querySelector(".ep-home-discount-terms")) {
+            const terms = document.createElement("small");
+            terms.className = "ep-home-discount-terms";
+            terms.textContent = "10% off for enquiries received by 30 June 2027";
+            priceDetails.append(terms);
+        }
     });
 }
 
@@ -749,7 +783,7 @@ function initPackageBookingCta() {
                 title: "7 Days Kenya & Tanzania Safari",
                 location: "Kenya · Tanzania circuit",
                 days: 7,
-                price: 3550,
+                price: 1450,
                 badge: "Cross-border",
                 category: "tanzania",
                 format: "Small group",
@@ -866,10 +900,10 @@ function initPackageBookingCta() {
         })[character]);
 
         const cards = selected.map((item) => {
-            const offerPrice = (amount) => item.days < 6
+            const offerPrice = (amount) => item.days >= 6
                 ? `<strong class="ep-card-sale"><del>$${amount.toLocaleString("en-US")}</del><span>$${(Math.round(amount * 90) / 100).toLocaleString("en-US", { minimumFractionDigits: amount * 0.9 % 1 ? 2 : 0, maximumFractionDigits: 2 })}</span></strong>`
                 : `<strong>$${amount.toLocaleString("en-US")}</strong>`;
-            const offerTerms = item.days < 6
+            const offerTerms = item.days >= 6
                 ? `<small>10% off for enquiries received by 30 June 2027</small>`
                 : `<small>per person</small>`;
             return `
@@ -877,7 +911,7 @@ function initPackageBookingCta() {
                 <div class="card-image">
                     <img src="../assets/images/${escapeHTML(item.image)}" alt="" width="${imageDimensions[item.image][0]}" height="${imageDimensions[item.image][1]}" loading="lazy" decoding="async">
                     <span class="badge">${escapeHTML(item.badge)}</span>
-                    ${item.days < 6 ? '<span class="badge ep-card-offer-badge">10% OFF · THROUGH JUNE 2027</span>' : ""}
+                    ${item.days >= 6 ? '<span class="badge ep-card-offer-badge">10% OFF · ENQUIRE BY 30 JUN 2027</span>' : ""}
                 </div>
                 <div class="package-info">
                     <div class="package-top">
@@ -893,7 +927,7 @@ function initPackageBookingCta() {
                         <div class="price">
                             ${item.seasonalPrices
                                 ? `<small>Seasonal pricing</small>${item.seasonalPrices.map(([season, amount]) => `<span class="seasonal-price"><span>${escapeHTML(season)}</span>${offerPrice(amount)}</span>`).join("")}${offerTerms}`
-                                : `<small>${item.days < 6 ? "Discounted price · per person" : "From per person"}</small>${item.days < 6 ? offerPrice(item.price) : `<h4>$${item.price.toLocaleString("en-US")}</h4>`}${item.days < 6 ? offerTerms : ""}`}
+                                : `<small>${item.days >= 6 ? "Discounted price · per person" : "From per person"}</small>${item.days >= 6 ? offerPrice(item.price) : `<h4>$${item.price.toLocaleString("en-US")}</h4>`}${item.days >= 6 ? offerTerms : ""}`}
                         </div>
                         <a class="card-btn" href="/safaris/${escapeHTML(item.href)}">View safari</a>
                     </div>
@@ -997,6 +1031,9 @@ function initPackageBookingCta() {
         return link;
     };
 
+    const durationText = hero.querySelector(".package-intro-meta")?.textContent || "";
+    const tripDays = Number(durationText.match(/\b(\d+)\s*days?\b/i)?.[1]);
+    const hasOffer = Number.isFinite(tripDays) && tripDays >= 6;
     const priceBox = document.querySelector(".booking-card .price-box");
     let updateBookingLinks = () => {};
 
@@ -1012,12 +1049,14 @@ function initPackageBookingCta() {
         };
         const priceTiers = [...priceBox.querySelectorAll(".price-item")].map((item) => {
             const discount = item.querySelector(".ep-discount-rate");
+            const listedPrice = parseAmount(discount?.querySelector("del")?.textContent || item.querySelector("strong")?.textContent || "");
+            if (listedPrice === null) return null;
             return {
                 name: item.querySelector("span")?.textContent.trim() || "",
-                price: parseAmount(discount?.querySelector("span")?.textContent || item.querySelector("strong")?.textContent || ""),
-                originalPrice: parseAmount(discount?.querySelector("del")?.textContent || "")
+                price: hasOffer ? Math.round(listedPrice * 90) / 100 : listedPrice,
+                originalPrice: hasOffer ? listedPrice : null
             };
-        }).filter((tier) => tier.name && tier.price !== null);
+        }).filter((tier) => tier && tier.name);
 
         const createPriceDisplay = (amount, originalPrice) => {
             const display = document.createElement("strong");
@@ -1034,14 +1073,34 @@ function initPackageBookingCta() {
             return display;
         };
 
+        let customTotalTier = null;
+        const priceHeadings = [...priceBox.querySelectorAll("h2")];
+        const parkFeeHeading = priceBox.querySelector("h3");
+        if (hasOffer && priceHeadings.length > 1 && parkFeeHeading) {
+            const packageAmount = parseAmount(priceHeadings[0].textContent);
+            const totalAmount = parseAmount(priceHeadings[priceHeadings.length - 1].textContent);
+            if (packageAmount !== null && totalAmount !== null && totalAmount >= packageAmount) {
+                const packageDiscounted = Math.round(packageAmount * 90) / 100;
+                const totalDiscounted = Math.round((totalAmount - packageAmount + packageDiscounted) * 100) / 100;
+                priceHeadings[0].replaceChildren(createPriceDisplay(packageDiscounted, packageAmount));
+                priceHeadings[priceHeadings.length - 1].replaceChildren(createPriceDisplay(totalDiscounted, totalAmount));
+                const terms = document.createElement("p");
+                terms.className = "ep-discount-terms";
+                terms.textContent = "10% off the safari package price for enquiries received by 30 June 2027. Park fees remain as listed.";
+                priceBox.append(terms);
+                customTotalTier = { name: packageTitle, price: totalDiscounted, originalPrice: totalAmount };
+            }
+        }
+
         if (!priceTiers.length) {
             const discount = priceBox.querySelector(".ep-discount-rate");
-            const price = parseAmount(discount?.querySelector("span")?.textContent || priceBox.querySelector("h2")?.textContent || "");
+            const listedPrice = parseAmount(discount?.querySelector("del")?.textContent || priceBox.querySelector("h2")?.textContent || "");
+            const price = listedPrice === null ? null : (hasOffer ? Math.round(listedPrice * 90) / 100 : listedPrice);
             if (price !== null) {
                 priceTiers.push({
                     name: packageTitle,
                     price,
-                    originalPrice: parseAmount(discount?.querySelector("del")?.textContent || "")
+                    originalPrice: hasOffer ? listedPrice : null
                 });
             }
         }
@@ -1057,7 +1116,7 @@ function initPackageBookingCta() {
             return element;
         };
 
-        const selectedTier = priceTiers[0];
+        const selectedTier = customTotalTier || priceTiers[0];
         const priceHeader = createElement("div", "package-price-heading");
         if (priceTiers.length > 1) {
             priceHeader.append(createElement("span", "price-label", "Seasonal Pricing"));
@@ -1080,7 +1139,7 @@ function initPackageBookingCta() {
         if (priceTiers.some((tier) => tier.originalPrice !== null && tier.originalPrice > tier.price)) {
             priceHeader.append(createElement("p", "ep-discount-terms", "10% off for enquiries received by 30 June 2027."));
         }
-        priceBox.replaceChildren(priceHeader);
+        if (!customTotalTier) priceBox.replaceChildren(priceHeader);
 
         const bookingControls = document.createElement("div");
         bookingControls.className = "package-booking-controls";
