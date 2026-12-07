@@ -42,18 +42,83 @@ The portal does not verify bank transfers automatically. Staff must check the
 incoming funds before using the paid action. Bank details are entered by staff
 when confirming a quote; no account details are hard-coded into the website.
 
+## Enquiries and itinerary workspace
+
+The staff portal also has an **Enquiries & Itineraries** section for reviewing
+customer enquiries and adding requests received by WhatsApp, telephone, email,
+or other channels. Customer details and original messages are stored in the
+private `customer_enquiries` table and are only returned by authenticated staff
+API handlers. Duplicate enquiries are detected from the contact, destination,
+dates, message, or a provider message ID.
+
+After applying `supabase/schema.sql`, run
+[`supabase/migrations/202612070001_enquiries_itineraries.sql`](./supabase/migrations/202612070001_enquiries_itineraries.sql)
+in the Supabase SQL editor. The migration creates private package, enquiry,
+itinerary-version, and proposal tables, a private PDF bucket and 25 package
+review records derived from the public listing cards. The seed records remain
+excluded from AI until staff checks each package page and completes the source
+facts in the **Safari package facts** portal.
+
+The dashboard uses the existing `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and
+server-only `SUPABASE_SERVICE_ROLE_KEY` settings. Do not expose the service role
+key in browser code. Run `npm test` for the enquiry validation and duplicate
+detection checks.
+
+### Import enquiries from Zoho Mail
+
+The **Import from mailbox** action is visible to signed-in staff only after the
+server confirms that mailbox settings are present. Create a Zoho server-based
+OAuth client and authorize the `ZohoMail.messages.READ` scope. Configure these
+server-only Vercel environment variables:
+
+- `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, and `ZOHO_REFRESH_TOKEN`
+- `ZOHO_ACCOUNT_ID` and `ZOHO_INBOX_FOLDER_ID` for the mailbox and Inbox folder
+- Optional regional endpoints: `ZOHO_MAIL_API_URL` (default
+  `https://mail.zoho.com`) and `ZOHO_ACCOUNTS_URL` (default
+  `https://accounts.zoho.com`)
+
+Use the Zoho Mail Accounts and Folders APIs to look up the account and Inbox
+folder IDs. The import reads at most 20 recent Inbox messages per click, does
+not modify mailbox messages, skips messages without a customer email or phone,
+and saves imported records as **New** for staff review. Message IDs prevent
+re-importing the same email. Extraction is intentionally conservative; staff
+should verify all fields and fill missing details before preparing an itinerary.
+Keep the OAuth credentials and refresh token out of frontend code and source
+control. Zoho regional accounts must use matching Mail API and Accounts URLs.
+
+### AI itinerary drafts
+
+Stage 4 adds a staff-only **Generate AI Itinerary** action for enquiries marked
+**Ready for itinerary**. Add `OPENAI_API_KEY` to Vercel as a server-only
+environment variable; optionally set `OPENAI_MODEL` to an account-enabled model.
+The API uses the Responses API with a strict JSON schema and does not store
+responses with OpenAI. Generation is disabled until there are active safari
+package records with `needs_staff_review = false`. It creates a private draft
+version; it never confirms accommodation, availability, or a booking and never
+sets a final total price. Staff must check the package facts, missing-information
+notes, currency, and final quote before a proposal is sent.
+
+Staff can edit each itinerary version, regenerate the introduction, overview, or
+a day section, and preview/print the branded proposal. Use the browser print
+dialog's **Save as PDF** option, then upload that PDF from the editor. Files are
+stored in the private `safari-proposals` Supabase Storage bucket created by the
+migration. Portal-generated download links expire after seven days. Email
+sharing uses the existing `RESEND_API_KEY` configuration and requires an
+explicit staff approval click. WhatsApp sharing opens a prefilled message; staff
+confirm after sending to record the sent timestamp. No proposal is sent by AI.
+
 ## Enquiry email
 
 Booking requests are saved to the staff portal and emailed to
 `info@eaglepamexpeditionsandtravel.com`. The Contact page also posts to
 `/api/enquiry`. Configure these Vercel variables for email notifications:
 
-- `ZOHO_USER`: verified Zoho mailbox used to send the enquiry
-- `ZOHO_PASS`: that mailbox's Zoho app-specific password
-- `ZOHO_HOST`: optional regional SMTP hostname; defaults to `smtp.zoho.com`
+- `RESEND_API_KEY`: server-only Resend API key
+- `ENQUIRY_FROM`: verified sender address (optional; defaults to the Eagle Pam
+  enquiries address)
 - `ENQUIRY_TO`: optional recipient override; defaults to
   `info@eaglepamexpeditionsandtravel.com`
 
-Zoho SMTP uses secure port 465. If booking email notifications are temporarily
-unavailable, saved requests remain visible in the staff portal. Redeploy after
-changing Vercel environment variables.
+If booking email notifications are temporarily unavailable, saved requests
+remain visible in the staff portal. Redeploy after changing Vercel environment
+variables.
