@@ -107,7 +107,27 @@ body {
     margin: 0 auto;
 }
 
-.destination-intro-content span {
+.seo-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    grid-column: 1 / -1;
+    margin: 0 0 12px;
+    color: var(--ink-500);
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.seo-breadcrumb a {
+    color: var(--sage-700);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.seo-breadcrumb [aria-current="page"] { color: var(--ink-700); }
+
+.destination-intro-content > span {
     display: inline-flex;
     width: fit-content;
     align-items: center;
@@ -126,7 +146,7 @@ body {
     text-transform: uppercase;
 }
 
-.destination-intro-content span::before {
+.destination-intro-content > span::before {
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -347,7 +367,7 @@ body {
     padding: 140px 8%;
     background-image:
         linear-gradient(rgba(0, 0, 0, .65), rgba(0, 0, 0, .65)),
-        var(--destination-cta, url("../images/aberdare1.jpg"));
+        var(--destination-cta, url("../images/aberdare1.avif"));
     background-position: center;
     background-size: cover;
     color: white;
@@ -493,71 +513,71 @@ body {
 }
 
 body[data-destination="aberdare"] {
-    --destination-cta: url("../images/aberdare1.jpg");
+    --destination-cta: url("../images/aberdare1.avif");
 }
 
 body[data-destination="amboseli"] {
-    --destination-cta: url("../images/amboseli4.jpg");
+    --destination-cta: url("../images/amboseli4.avif");
 }
 
 body[data-destination="kilimanjaro"] {
-    --destination-cta: url("../images/kilimanjaro4.jpg");
+    --destination-cta: url("../images/kilimanjaro4.webp");
 }
 
 body[data-destination="manyara"] {
-    --destination-cta: url("../images/manyara4.jpg");
+    --destination-cta: url("../images/manyara4.avif");
 }
 
 body[data-destination="masai-mara"] {
-    --destination-cta: url("../images/tour1.jpg");
+    --destination-cta: url("../images/tour1.avif");
 }
 
 body[data-destination="meru"] {
-    --destination-cta: url("../images/meru1.jpg");
+    --destination-cta: url("../images/meru1.avif");
 }
 
 body[data-destination="mount-kenya"] {
-    --destination-cta: url("../images/mtkenya4.jpg");
+    --destination-cta: url("../images/mtkenya4.avif");
 }
 
 body[data-destination="lake-nakuru"] {
-    --destination-cta: url("../images/nakuru2.jpg");
+    --destination-cta: url("../images/nakuru2.avif");
 }
 
 body[data-destination="ngorongoro"] {
-    --destination-cta: url("../images/ngorongoro4.jpg");
+    --destination-cta: url("../images/ngorongoro4.avif");
 }
 
 body[data-destination="north-coast"] {
-    --destination-cta: url("../images/north4.jpg");
+    --destination-cta: url("../images/north4.avif");
 }
 
 body[data-destination="samburu"] {
-    --destination-cta: url("../images/tour2.jpg");
+    --destination-cta: url("../images/tour2.webp");
 }
 
 body[data-destination="serengeti"] {
-    --destination-cta: url("../images/serengeti4.jpg");
+    --destination-cta: url("../images/serengeti4.avif");
 }
 
 body[data-destination="south-coast"] {
-    --destination-cta: url("../images/south4.jpg");
+    --destination-cta: url("../images/south4.webp");
 }
 
 body[data-destination="tarangire"] {
-    --destination-cta: url("../images/tarangire4.jpg");
+    --destination-cta: url("../images/tarangire4.avif");
 }
 
 body[data-destination="tsavo-east"] {
-    --destination-cta: url("../images/tsavo-east2.jpg");
+    --destination-cta: url("../images/tsavo-east2.avif");
 }
 
 body[data-destination="tsavo-west"] {
-    --destination-cta: url("../images/tsavo-east2.jpg");
+    --destination-cta: url("../images/tsavo-east2.avif");
 }
 
 body[data-destination="zanzibar"] {
-    --destination-cta: url("../images/zanzibar4.jpg");
+    --destination-cta: url("../images/zanzibar4.webp");
 }
 
 body[data-destination="amboseli"] .highlight-card,
@@ -691,7 +711,7 @@ body[data-destination="serengeti"] .btn-primary:hover {
         row-gap: 9px;
     }
 
-    .destination-intro-content span {
+    .destination-intro-content > span {
         margin-bottom: 0;
     }
 
@@ -765,4 +785,37 @@ body[data-destination="serengeti"] .btn-primary:hover {
         min-width: 0;
         scroll-snap-align: start;
     }
+}
+
+.related-destinations-links {
+    padding: 34px 8%;
+    border-top: 1px solid rgba(30, 86, 49, .1);
+    background: #fffdf8;
+}
+
+.related-destinations-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.related-destinations-links h2 {
+    margin: 0 0 14px;
+    color: var(--sage-800);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+}
+
+.related-destinations-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.related-destinations-links a {
+    color: var(--sage-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

@@ -784,7 +784,7 @@ section {
 
 .cta {
     background: linear-gradient(rgba(30,86,49,0.85), rgba(30,86,49,0.85)),
-    url('../images/cta.jpg') center/cover no-repeat;
+    url('../images/cta.avif') center/cover no-repeat;
 
     color: white;
     text-align: center;
@@ -2459,7 +2459,7 @@ textarea:focus {
     background:
         linear-gradient(90deg, rgba(12, 9, 5, 0.85) 0%, rgba(12, 9, 5, 0.55) 45%, rgba(12, 9, 5, 0.12) 100%),
         linear-gradient(0deg, rgba(12, 9, 5, 0.55) 0%, rgba(12, 9, 5, 0) 40%),
-        url("../images/mara1.jpg") center / cover no-repeat;
+        url("../images/mara1.avif") center / cover no-repeat;
 }
 
 .ep-hero-content { max-width: 680px; margin-bottom: 36px; }
@@ -2787,7 +2787,7 @@ textarea:focus {
         padding-top: 36px;
         background:
             linear-gradient(180deg, rgba(12, 9, 5, 0.65) 0%, rgba(12, 9, 5, 0.12) 35%, rgba(12, 9, 5, 0.12) 55%, rgba(12, 9, 5, 0.6) 100%),
-            url("../images/mara1.jpg") 66% center / cover no-repeat;
+            url("../images/mara1.avif") 66% center / cover no-repeat;
     }
 
     .ep-hero h1 { font-size: 2.1rem; }

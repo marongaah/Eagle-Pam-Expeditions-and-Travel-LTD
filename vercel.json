@@ -9,6 +9,121 @@
       "source": "/Packages-HTML/:slug.html",
       "destination": "/safaris/:slug",
       "permanent": true
+    },
+    {
+      "source": "/HTML/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/HTML/About%20Us.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/HTML/Contact%20Us.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/HTML/destinations.html",
+      "destination": "/destinations",
+      "permanent": true
+    },
+    {
+      "source": "/HTML/packages.html",
+      "destination": "/kenya-safari-tours",
+      "permanent": true
+    },
+    {
+      "source": "/book.html",
+      "destination": "/plan-your-safari",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/Masai-mara.html",
+      "destination": "/destinations/masai-mara",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/aberdare.html",
+      "destination": "/destinations/aberdare-national-park",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/amboseli.html",
+      "destination": "/destinations/amboseli",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/kilimanjaro.html",
+      "destination": "/destinations/mount-kilimanjaro",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/lake-nakuru.html",
+      "destination": "/destinations/lake-nakuru",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/manyara.html",
+      "destination": "/destinations/lake-manyara",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/meru.html",
+      "destination": "/destinations/meru-national-park",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/mount-kenya.html",
+      "destination": "/destinations/mount-kenya",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/ngorongoro.html",
+      "destination": "/destinations/ngorongoro-crater",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/north-coast.html",
+      "destination": "/destinations/kenya-north-coast",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/samburu.html",
+      "destination": "/destinations/samburu",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/serengeti.html",
+      "destination": "/destinations/serengeti",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/south-coast.html",
+      "destination": "/destinations/kenya-south-coast",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/tarangire.html",
+      "destination": "/destinations/tarangire",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/tsavoE.html",
+      "destination": "/destinations/tsavo-east",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/tsavoW.html",
+      "destination": "/destinations/tsavo-west",
+      "permanent": true
+    },
+    {
+      "source": "/Destination%20Pages%20HTML/zanzibar.html",
+      "destination": "/destinations/zanzibar",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -23,6 +138,94 @@
     {
       "source": "/safaris/:slug",
       "destination": "/Packages-HTML/:slug.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/HTML/About Us.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/HTML/Contact Us.html"
+    },
+    {
+      "source": "/destinations",
+      "destination": "/HTML/destinations.html"
+    },
+    {
+      "source": "/kenya-safari-tours",
+      "destination": "/HTML/packages.html"
+    },
+    {
+      "source": "/plan-your-safari",
+      "destination": "/book.html"
+    },
+    {
+      "source": "/destinations/masai-mara",
+      "destination": "/Destination%20Pages%20HTML/Masai-mara.html"
+    },
+    {
+      "source": "/destinations/aberdare-national-park",
+      "destination": "/Destination%20Pages%20HTML/aberdare.html"
+    },
+    {
+      "source": "/destinations/amboseli",
+      "destination": "/Destination%20Pages%20HTML/amboseli.html"
+    },
+    {
+      "source": "/destinations/mount-kilimanjaro",
+      "destination": "/Destination%20Pages%20HTML/kilimanjaro.html"
+    },
+    {
+      "source": "/destinations/lake-nakuru",
+      "destination": "/Destination%20Pages%20HTML/lake-nakuru.html"
+    },
+    {
+      "source": "/destinations/lake-manyara",
+      "destination": "/Destination%20Pages%20HTML/manyara.html"
+    },
+    {
+      "source": "/destinations/meru-national-park",
+      "destination": "/Destination%20Pages%20HTML/meru.html"
+    },
+    {
+      "source": "/destinations/mount-kenya",
+      "destination": "/Destination%20Pages%20HTML/mount-kenya.html"
+    },
+    {
+      "source": "/destinations/ngorongoro-crater",
+      "destination": "/Destination%20Pages%20HTML/ngorongoro.html"
+    },
+    {
+      "source": "/destinations/kenya-north-coast",
+      "destination": "/Destination%20Pages%20HTML/north-coast.html"
+    },
+    {
+      "source": "/destinations/samburu",
+      "destination": "/Destination%20Pages%20HTML/samburu.html"
+    },
+    {
+      "source": "/destinations/serengeti",
+      "destination": "/Destination%20Pages%20HTML/serengeti.html"
+    },
+    {
+      "source": "/destinations/kenya-south-coast",
+      "destination": "/Destination%20Pages%20HTML/south-coast.html"
+    },
+    {
+      "source": "/destinations/tarangire",
+      "destination": "/Destination%20Pages%20HTML/tarangire.html"
+    },
+    {
+      "source": "/destinations/tsavo-east",
+      "destination": "/Destination%20Pages%20HTML/tsavoE.html"
+    },
+    {
+      "source": "/destinations/tsavo-west",
+      "destination": "/Destination%20Pages%20HTML/tsavoW.html"
+    },
+    {
+      "source": "/destinations/zanzibar",
+      "destination": "/Destination%20Pages%20HTML/zanzibar.html"
     }
   ]
 }

@@ -6,21 +6,21 @@
             title: "3 Days Masai Mara Safari",
             price: "$850",
             priceLabel: "Low season $850 · Peak season $1,385 per person",
-            image: "migration 1.jpg",
+            image: "migration 1.avif",
             href: "3-day-masai-mara-safari-kenya",
             description: "Search for the Big Five on game drives across the Mara's open savannah."
         },
         migration5: {
             title: "5-Day Kenya 4x4 Migration Safari Adventure",
             price: "$1,390",
-            image: "p4.jpg",
+            image: "p4.webp",
             href: "5-days-4x4-migration-safari.html",
             description: "Explore the Masai Mara on a small-group safari during the migration season."
         },
         kenya7: {
             title: "7 Days Kenya Wildlife Safari",
             price: "$2,285",
-            image: "lion surrounded .jpg",
+            image: "lion surrounded .avif",
             href: "7-days-kenya-wildlife-safari.html",
             description: "A classic Kenya circuit covering the Masai Mara, Lake Nakuru and Amboseli."
         },
@@ -34,14 +34,14 @@
         kenyaCamping6: {
             title: "6 Days Kenya Budget 4x4 Camping Group Safari",
             price: "$1,950",
-            image: "potraitg1.jpg",
+            image: "potraitg1.avif",
             href: "6-days-kenya-budget-camping-group.html",
             description: "A multi-park Kenya camping trip that includes Amboseli and Mount Kilimanjaro views."
         },
         kenyaBudget5: {
             title: "5 Days Kenya Budget 4x4 Jeep Camping Safari",
             price: "$1,370",
-            image: "amboseli1.jpg",
+            image: "amboseli1.avif",
             href: "5-days-kenya-budget-safari.html",
             description: "Visit the Masai Mara, Lake Nakuru and Lake Naivasha on a 4x4 camping safari."
         },
@@ -55,7 +55,7 @@
         luxury8: {
             title: "8 Days Kenya Luxury Lodge Safari",
             price: "$4,850",
-            image: "potraitc1.jpg",
+            image: "potraitc1.avif",
             href: "8-days-kenya-luxury-lodge-safari.html",
             description: "A luxury lodge circuit through Amboseli, Aberdare, Lake Nakuru and the Masai Mara."
         },
@@ -69,7 +69,7 @@
         tanzania7: {
             title: "7 Days Kenya & Tanzania Safari",
             price: "$3,550",
-            image: "lion surrounded .jpg",
+            image: "lion surrounded .avif",
             href: "7-days-kenya-tz-safari.html",
             description: "Experience the Serengeti, Ngorongoro Crater and Masai Mara on one journey."
         },
@@ -104,7 +104,7 @@
         highlights7: {
             title: "7-Day Highlights of Kenya: 4x4 Safari Adventure",
             price: "$3,780",
-            image: "PotraitH1.jpg",
+            image: "PotraitH1.avif",
             href: "7-day-highlights-of-kenya.html",
             description: "A private 4x4 Kenya safari. Contact us to tailor the itinerary to this destination."
         },
@@ -215,6 +215,26 @@
         }
     };
 
+    var imageDimensions = {
+        "Mt1.jpg": [417, 640],
+        "Mt2.jpg": [441, 588],
+        "PotraitElephants.jpg": [674, 1200],
+        "PotraitH1.avif": [600, 906],
+        "amboseli1.avif": [600, 396],
+        "lion surrounded .avif": [600, 337],
+        "migration 1.avif": [600, 403],
+        "p1.jpg": [736, 981],
+        "p2.jpg": [736, 1308],
+        "p3.jpg": [736, 1318],
+        "p4.webp": [736, 1318],
+        "p5.jpg": [736, 1177],
+        "p6.jpg": [736, 1288],
+        "p7.jpg": [736, 1288],
+        "potraitc1.avif": [600, 900],
+        "potraite1.jpg": [736, 981],
+        "potraitg1.avif": [600, 733]
+    };
+
     var key = document.body.getAttribute("data-destination");
     var destination = destinations[key];
     var footer = document.getElementById("footer");
@@ -241,7 +261,7 @@
 
         var description = (destination.notes && destination.notes[packageKey]) || trip.description;
         return '<article class="featured-safari-card">' +
-            '<img src="' + encodeURI(base + "assets/images/" + trip.image) + '" alt="' + esc(trip.title) + '" loading="lazy">' +
+            '<img src="' + encodeURI(base + "assets/images/" + trip.image) + '" alt="" width="' + imageDimensions[trip.image][0] + '" height="' + imageDimensions[trip.image][1] + '" loading="lazy" decoding="async">' +
             '<div class="featured-safari-content">' +
                 '<span class="featured-safari-label">' + esc(trip.priceLabel || ("From " + trip.price + " per person")) + '</span>' +
                 '<h3>' + esc(trip.title) + '</h3>' +

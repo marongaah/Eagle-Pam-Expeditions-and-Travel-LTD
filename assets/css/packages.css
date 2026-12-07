@@ -246,7 +246,7 @@ select:focus-visible {
             rgba(12, 28, 17, 0.55),
             rgba(12, 28, 17, 0.62)
         ),
-        url('../images/hero.jpg') center / cover no-repeat;
+        url('../images/hero.webp') center / cover no-repeat;
 
     color: var(--white);
     text-align: center;
@@ -1977,7 +1977,7 @@ select:focus-visible {
             rgba(12, 28, 17, 0.68),
             rgba(12, 28, 17, 0.76)
         ),
-        url('../images/hero.jpg') center / cover no-repeat;
+        url('../images/hero.webp') center / cover no-repeat;
 
     color: #fff;
     box-shadow: none;
@@ -2271,6 +2271,24 @@ select:focus-visible {
     padding-bottom: 64px;
 }
 .pk-page * { box-sizing: border-box; }
+.pk-seo-intro {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 112px 24px 12px;
+}
+.pk-seo-intro h1 {
+    margin: 0 0 8px;
+    color: var(--pk-green);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.15;
+}
+.pk-seo-intro p {
+    max-width: 820px;
+    margin: 0;
+    color: var(--pk-muted, #55625a);
+    line-height: 1.65;
+}
 .pk-wrap { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
 .pk-sr-only {
     position: absolute; width: 1px; height: 1px; overflow: hidden;

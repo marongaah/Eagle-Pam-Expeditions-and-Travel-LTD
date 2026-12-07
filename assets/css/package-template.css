@@ -3876,3 +3876,30 @@ MOBILE FIXES — STACK TWO-COLUMN SECTIONS
         grid-template-columns: 1fr;
     }
 }
+
+/* Contextual links connect each safari itinerary with its destination guide pages. */
+.package-destinations {
+    padding: 42px 0;
+    background: #f8f7f2;
+}
+
+.package-destinations h2 {
+    margin: 0 0 18px;
+    color: #163f24;
+    font-family: "Playfair Display", serif;
+}
+
+.package-destinations ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.package-destinations a {
+    color: #1e5631;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

@@ -611,7 +611,7 @@ function initHomeTripFinder() {
             const message = document.createElement("p");
             message.textContent = "Tell our safari team where you’d like to go and what you have in mind.";
             const link = document.createElement("a");
-            link.href = "../book.html";
+            link.href = "/plan-your-safari";
             link.className = "trip-finder-custom-link";
             link.textContent = "Plan a custom safari";
             results.replaceChildren(heading, message, link);
@@ -671,6 +671,20 @@ function initPackageBookingCta() {
 
         if (!footer || !document.querySelector(".package-intro")) return;
 
+        const imageDimensions = {
+            "Mt1.jpg": [417, 640],
+            "Mt2.jpg": [441, 588],
+            "amboseli1.avif": [600, 396],
+            "lion surrounded .avif": [600, 337],
+            "migration 1.avif": [600, 403],
+            "p1.jpg": [736, 981],
+            "p2.jpg": [736, 1308],
+            "p3.jpg": [736, 1318],
+            "p6.jpg": [736, 1288],
+            "p7.jpg": [736, 1288],
+            "potraitc1.avif": [600, 900]
+        };
+
         const packages = [
             {
                 title: "3 Days Masai Mara Safari",
@@ -683,8 +697,8 @@ function initPackageBookingCta() {
                 ],
                 badge: "Bestseller",
                 format: "Small group",
-                image: "migration 1.jpg",
-                href: "3-days-mara.html",
+                image: "migration 1.avif",
+                href: "3-day-masai-mara-safari-kenya",
                 description: "Enjoy Big Five game drives and expert-guided wildlife viewing in Kenya's iconic Mara."
             },
             {
@@ -694,8 +708,8 @@ function initPackageBookingCta() {
                 price: 2285,
                 badge: "Popular",
                 format: "Group tour",
-                image: "lion surrounded .jpg",
-                href: "7-days-kenya-wildlife-safari.html",
+                image: "lion surrounded .avif",
+                href: "7-days-kenya-wildlife-safari",
                 description: "Explore three celebrated parks on a memorable journey through Kenya's diverse landscapes."
             },
             {
@@ -705,8 +719,8 @@ function initPackageBookingCta() {
                 price: 1370,
                 badge: "Great value",
                 format: "Group tour",
-                image: "amboseli1.jpg",
-                href: "5-days-kenya-budget-safari.html",
+                image: "amboseli1.avif",
+                href: "5-days-kenya-budget-safari",
                 description: "Discover Kenya's classic wildlife destinations with a 4x4 Land Cruiser and camping stays."
             },
             {
@@ -716,8 +730,8 @@ function initPackageBookingCta() {
                 price: 4850,
                 badge: "Luxury",
                 format: "Private or group",
-                image: "potraitc1.jpg",
-                href: "8-days-kenya-luxury-lodge-safari.html",
+                image: "potraitc1.avif",
+                href: "8-days-kenya-luxury-lodge-safari",
                 description: "Travel between four premier destinations with the comfort of carefully selected lodges."
             },
             {
@@ -728,8 +742,8 @@ function initPackageBookingCta() {
                 badge: "Cross-border",
                 category: "tanzania",
                 format: "Small group",
-                image: "lion surrounded .jpg",
-                href: "7-days-kenya-tz-safari.html",
+                image: "lion surrounded .avif",
+                href: "7-days-kenya-tz-safari",
                 description: "Pair the Masai Mara with Tanzania's Serengeti and Ngorongoro on one classic circuit."
             },
             {
@@ -740,7 +754,7 @@ function initPackageBookingCta() {
                 badge: "Northern Kenya",
                 format: "Group tour",
                 image: "p1.jpg",
-                href: "3-days-samburu-budget-group-safari.html",
+                href: "3-days-samburu-budget-group-safari",
                 description: "Seek out the Samburu Special Five among dramatic northern landscapes and wildlife."
             },
             {
@@ -751,7 +765,7 @@ function initPackageBookingCta() {
                 badge: "Group safari",
                 format: "Group tour",
                 image: "p2.jpg",
-                href: "3-days-amboseli-budget-group-safari.html",
+                href: "3-days-amboseli-budget-group-safari",
                 description: "See Amboseli's celebrated elephant herds with Mount Kilimanjaro rising beyond the plains."
             },
             {
@@ -763,7 +777,7 @@ function initPackageBookingCta() {
                 category: "tanzania",
                 format: "Group tour",
                 image: "p3.jpg",
-                href: "12-days-kenya-tanzania-circuit.html",
+                href: "12-days-kenya-tanzania-circuit",
                 description: "Discover iconic East African parks on an extended Kenya and Tanzania group safari."
             },
             {
@@ -775,7 +789,7 @@ function initPackageBookingCta() {
                 category: "tanzania",
                 format: "Private tour",
                 image: "p6.jpg",
-                href: "13-days-kenya-tanzania-4x4-jeep-safari.html",
+                href: "13-days-kenya-tanzania-4x4-jeep-safari",
                 description: "Journey across five legendary parks in two countries on a private 4x4 safari."
             },
             {
@@ -787,7 +801,7 @@ function initPackageBookingCta() {
                 category: "tanzania",
                 format: "Group tour",
                 image: "p7.jpg",
-                href: "11-days-kenya-tanzania-classic-mid-range-jeep-safari.html",
+                href: "11-days-kenya-tanzania-classic-mid-range-jeep-safari",
                 description: "Experience a classic cross-border route with comfortable mid-range stays and game drives."
             },
             {
@@ -799,7 +813,7 @@ function initPackageBookingCta() {
                 category: "mountain",
                 format: "Sirimon route",
                 image: "Mt1.jpg",
-                href: "4-day-mount-kenya-trekking-adventure.html",
+                href: "4-day-mount-kenya-trekking-adventure",
                 description: "Take the scenic Sirimon route on a guided trek through Mount Kenya National Park."
             },
             {
@@ -811,7 +825,7 @@ function initPackageBookingCta() {
                 category: "mountain",
                 format: "Summit adventure",
                 image: "Mt2.jpg",
-                href: "5-day-trek-sirimon-chogoria.html",
+                href: "5-day-trek-sirimon-chogoria",
                 description: "Climb to Point Lenana on a guided trek up the scenic Sirimon and Chogoria routes."
             }
         ];
@@ -843,7 +857,7 @@ function initPackageBookingCta() {
         const cards = selected.map((item) => `
             <article class="package-card featured-package-card">
                 <div class="card-image">
-                    <img src="../assets/images/${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" loading="lazy">
+                    <img src="../assets/images/${escapeHTML(item.image)}" alt="" width="${imageDimensions[item.image][0]}" height="${imageDimensions[item.image][1]}" loading="lazy" decoding="async">
                     <span class="badge">${escapeHTML(item.badge)}</span>
                 </div>
                 <div class="package-info">
@@ -862,7 +876,7 @@ function initPackageBookingCta() {
                                 ? `<small>Seasonal pricing</small>${item.seasonalPrices.map(([season, amount]) => `<span class="seasonal-price"><span>${escapeHTML(season)}</span><strong>$${amount.toLocaleString("en-US")}</strong></span>`).join("")}<small>per person</small>`
                                 : `<small>From per person</small><h4>$${item.price.toLocaleString("en-US")}</h4>`}
                         </div>
-                        <a class="card-btn" href="${escapeHTML(item.href)}">View safari</a>
+                        <a class="card-btn" href="/safaris/${escapeHTML(item.href)}">View safari</a>
                     </div>
                 </div>
             </article>
@@ -1370,15 +1384,15 @@ function initNavbarFooter() {
         const targetLeaf = targetPath.substring(targetPath.lastIndexOf("/") + 1);
 
         if (
-            currentPath.includes("/Destination Pages HTML/") &&
-            targetLeaf === "destinations.html"
+            targetPath === "/destinations" &&
+            (currentPath === "/destinations" || currentPath.startsWith("/destinations/"))
         ) {
             return true;
         }
 
         if (
-            (currentPath.includes("/Packages-HTML/") || currentPath.includes("/safaris/")) &&
-            targetLeaf === "packages.html"
+            targetPath === "/kenya-safari-tours" &&
+            currentPath.startsWith("/safaris/")
         ) {
             return true;
         }

@@ -104,6 +104,7 @@
     margin-bottom: 15px;
 }
 
+.contact-card h2,
 .contact-card h3 {
     color: var(--sage-700);
     margin-bottom: 8px;
