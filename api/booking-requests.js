@@ -1,12 +1,19 @@
-const {
-    STAFF_INBOX,
-    getSettings,
-    jsonResponse,
-    text,
-    validEmail,
-    supabaseRequest,
-    sendMail
-} = require("../lib/booking-portal");
+const { Resend } = require("resend");
+
+const STAFF_INBOX = "info@eaglepamexpeditionsandtravel.com";
+const CURRENCIES = new Set(["USD", "KES", "EUR", "GBP"]);
+
+function text(value, maxLength) {
+    return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+}
+
+function jsonResponse(res, status, payload) {
+    return res.status(status).json(payload);
+}
+
+function validEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
 
 function parseAmount(value) {
     if (value === undefined || value === null || value === "") return null;
@@ -43,7 +50,7 @@ function bookingEmail(data) {
         "Additional requests:",
         data.notes || "None provided.",
         "",
-        "No payment has been collected. Confirm availability and the final amount in the staff booking portal before requesting a deposit."
+        "No payment has been collected. Availability and the final amount must be confirmed by the safari team."
     ].join("\n");
 }
 
@@ -81,87 +88,44 @@ module.exports = async function handler(req, res) {
         !Number.isInteger(data.travellerCount) ||
         data.travellerCount < 1 ||
         data.travellerCount > 100 ||
-        !["USD", "KES", "EUR", "GBP"].includes(data.requestedCurrency) ||
+        !CURRENCIES.has(data.requestedCurrency) ||
         (body.estimatedTotal !== null && body.estimatedTotal !== undefined && body.estimatedTotal !== "" && data.estimatedTotal === null) ||
         !validDate(data.departureDate)
     ) {
         return jsonResponse(res, 400, { error: "Please review your traveller and safari details and try again." });
     }
 
-    const settings = getSettings();
-    const emailText = bookingEmail(data);
-    const anySupabaseSettings = Boolean(
-        settings.supabaseUrl ||
-        settings.supabaseAnonKey ||
-        settings.supabaseServiceRoleKey
-    );
-
-    if (!settings.hasSupabase) {
-        if (anySupabaseSettings) {
-            console.error("Booking request storage is partially configured.");
-            return jsonResponse(res, 503, { error: "The booking system is being configured. Please try again later." });
-        }
-
-        const notified = await sendMail({
-            to: process.env.ENQUIRY_TO || STAFF_INBOX,
-            subject: `New safari booking request | ${data.safari}`,
-            text: emailText
-        });
-        if (!notified) {
-            return jsonResponse(res, 503, {
-                error: "We couldn't send your request just now. Please try again later."
-            });
-        }
-
-        return jsonResponse(res, 201, {
-            mode: "email_only",
-            message: "Request sent to the safari team. Payment will only be requested after staff confirms availability and the final price."
-        });
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+        console.error("Booking request email is not configured: RESEND_API_KEY is missing.");
+        return jsonResponse(res, 503, { error: "We couldn't send your request just now. Please try again later." });
     }
 
-    const row = {
-        traveller_name: data.travellerName,
-        email: data.email,
-        phone: data.phone,
-        country: data.country,
-        safari: data.safari,
-        departure_date: data.departureDate || null,
-        package_option: data.packageOption,
-        guide_language: data.guideLanguage,
-        traveller_count: data.travellerCount,
-        requested_currency: data.requestedCurrency,
-        estimated_total: data.estimatedTotal,
-        notes: data.notes
-    };
+    const sender = process.env.ENQUIRY_FROM || "Eagle Pam Expeditions <enquiries@eaglepamexpeditionsandtravel.com>";
+    const recipient = process.env.ENQUIRY_TO || STAFF_INBOX;
+    const emailText = bookingEmail(data);
 
     try {
-        const inserted = await supabaseRequest(settings, "booking_requests", {
-            method: "POST",
-            headers: { Prefer: "return=representation" },
-            body: JSON.stringify(row)
+        const { error } = await new Resend(apiKey).emails.send({
+            from: sender,
+            to: [recipient],
+            replyTo: data.email,
+            subject: `New safari booking request | ${data.safari.replace(/[\r\n]+/g, " ")}`,
+            text: emailText
         });
-        const request = inserted?.[0];
-        if (!request?.id) throw new Error("Supabase did not return the saved booking request.");
-
-        const notified = await sendMail({
-            to: process.env.ENQUIRY_TO || STAFF_INBOX,
-            subject: `New safari booking request | ${data.safari}`,
-            text: `${emailText}\n\nStaff portal request ID: ${request.id}`
-        });
-
-        return jsonResponse(res, 201, {
-            mode: "staff_portal",
-            notificationSent: notified,
-            message: notified
-                ? "Your request is with our safari team. They will confirm availability and the final price before requesting any deposit."
-                : "Your request has been saved for our safari team. Email notification is temporarily unavailable; the team can see it in the staff portal."
-        });
+        if (error) throw error;
     } catch (error) {
-        console.error("Booking request could not be saved.", error);
-        return jsonResponse(res, 503, {
-            error: "We couldn't save your request just now. Please try again later."
+        console.error("Booking request email could not be sent.", {
+            name: error && error.name,
+            message: error && error.message
         });
+        return jsonResponse(res, 502, { error: "We couldn't send your request just now. Please try again later." });
     }
+
+    return jsonResponse(res, 201, {
+        mode: "email_only",
+        message: "Request sent to the safari team. They will confirm availability and the final price before requesting any deposit."
+    });
 };
 
 module.exports.config = { api: { bodyParser: { sizeLimit: "20kb" } } };
