@@ -540,6 +540,10 @@
     accent-color: #1e5631;
 }
 
+.enquiry-dialog-actions #enquiryGenerateItinerary[hidden] {
+    display: none;
+}
+
 .enquiry-dialog-actions {
     display: flex;
     justify-content: flex-end;

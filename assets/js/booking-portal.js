@@ -340,6 +340,10 @@
     document.getElementById("portalRefresh").addEventListener("click", () => {
         void loadRequests().catch((error) => setStatus(dashboardStatus, error.message));
     });
+    document.getElementById("createItineraryShortcut").addEventListener("click", () => {
+        document.getElementById("enquiriesTab").click();
+        document.getElementById("enquiryAddNew").click();
+    });
     document.getElementById("portalSignOut").addEventListener("click", () => signOut());
     void init();
 })();
