@@ -108,7 +108,7 @@
                     return '<span><span>' + esc(season[0]) + '</span><strong>' + money(season[1]) + '</strong></span>';
                 }).join("") + '</div><span class="pk-sub">per person</span>'
             : '<span class="pk-label">From</span><span class="pk-big">' + money(p.p) + '</span><span class="pk-sub">' + (p.note || "per person") + "</span>";
-        return '<article class="pk-card"><a class="pk-card-link" href="' + BASE + "Packages-HTML/" + p.href + '">' +
+        return '<article class="pk-card"><a class="pk-card-link" href="' + BASE + "safaris/" + (p.href === "3-days-mara.html" ? "3-day-masai-mara-safari-kenya" : p.href.replace(/\.html$/, "")) + '">' +
             '<div class="pk-card-img"><img src="' + img + '" alt="' + esc(p.t) + '" loading="lazy"><span class="pk-badge">' + esc(p.badge) + "</span></div>" +
             '<div class="pk-card-body">' + pill +
             '<div class="pk-loc">' + esc(p.loc) + "</div>" +
@@ -168,7 +168,7 @@
 
         els.grid.innerHTML = slice.map(renderCard).join("");
         els.empty.hidden = total !== 0;
-        els.count.innerHTML = "<strong>" + total + "</strong> " + (total === 1 ? "package" : "packages") + " found";
+        els.count.innerHTML = "<strong>" + total + "</strong> " + (total === 1 ? "safari" : "safaris") + " found";
         els.range.innerHTML = total
             ? "Showing <strong>" + (start + 1) + "–" + (start + slice.length) + "</strong> of " + total + " tours · page " + state.page + " of " + pages
             : "";

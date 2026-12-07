@@ -1,6 +1,28 @@
 {
+  "redirects": [
+    {
+      "source": "/Packages-HTML/3-days-mara.html",
+      "destination": "/safaris/3-day-masai-mara-safari-kenya",
+      "permanent": true
+    },
+    {
+      "source": "/Packages-HTML/:slug.html",
+      "destination": "/safaris/:slug",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/", "destination": "/HTML/index.html" }
+    {
+      "source": "/",
+      "destination": "/HTML/index.html"
+    },
+    {
+      "source": "/safaris/3-day-masai-mara-safari-kenya",
+      "destination": "/Packages-HTML/3-days-mara.html"
+    },
+    {
+      "source": "/safaris/:slug",
+      "destination": "/Packages-HTML/:slug.html"
+    }
   ]
 }
-

@@ -7,7 +7,7 @@
             price: "$850",
             priceLabel: "Low season $850 · Peak season $1,385 per person",
             image: "migration 1.jpg",
-            href: "3-days-mara.html",
+            href: "3-day-masai-mara-safari-kenya",
             description: "Search for the Big Five on game drives across the Mara's open savannah."
         },
         migration5: {
@@ -246,7 +246,7 @@
                 '<span class="featured-safari-label">' + esc(trip.priceLabel || ("From " + trip.price + " per person")) + '</span>' +
                 '<h3>' + esc(trip.title) + '</h3>' +
                 '<p>' + esc(description) + '</p>' +
-                '<a class="featured-safari-link" href="' + base + 'Packages-HTML/' + encodeURIComponent(trip.href).replace(/%2F/g, "/") + '">View safari</a>' +
+                '<a class="featured-safari-link" href="' + base + 'safaris/' + encodeURIComponent(trip.href.replace(/\.html$/, "")).replace(/%2F/g, "/") + '">View safari</a>' +
             '</div>' +
         '</article>';
     }).join("");

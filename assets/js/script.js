@@ -1377,7 +1377,7 @@ function initNavbarFooter() {
         }
 
         if (
-            currentPath.includes("/Packages-HTML/") &&
+            (currentPath.includes("/Packages-HTML/") || currentPath.includes("/safaris/")) &&
             targetLeaf === "packages.html"
         ) {
             return true;
