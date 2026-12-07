@@ -4572,10 +4572,74 @@ textarea:focus {
 
 @media (max-width: 1200px) {
     .ep-weekly-picks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ep-pick-card { aspect-ratio: auto; }
 }
 @media (max-width: 620px) {
     .ep-weekly-picks-grid { grid-template-columns: minmax(0, 1fr); }
-    .ep-pick-content { padding: 16px; }
+    .ep-pick-card { width: 100%; aspect-ratio: auto; }
+    .ep-pick-content { padding: 62px 16px 16px; }
+}
+
+/* Full-photo offer cards echo the large Did You Know feature above. */
+.ep-pick-card {
+    position: relative;
+    isolation: isolate;
+    min-height: 430px;
+    aspect-ratio: 1 / 1;
+    border-color: rgba(212, 160, 23, .35);
+    background: #173d29;
+}
+.ep-pick-card::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(13, 31, 21, .08) 0%, rgba(14, 36, 24, .18) 32%, rgba(14, 36, 24, .9) 72%, rgba(13, 31, 21, .98) 100%);
+    content: "";
+    pointer-events: none;
+}
+.ep-pick-image {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    aspect-ratio: auto;
+}
+.ep-pick-image img { object-position: center; }
+.ep-pick-badge {
+    top: 16px;
+    right: 16px;
+    bottom: auto;
+    left: 16px;
+    width: fit-content;
+    background: rgba(24, 69, 42, .96);
+    font-size: .62rem;
+}
+.ep-pick-content {
+    position: relative;
+    z-index: 2;
+    min-height: 430px;
+    justify-content: flex-end;
+    padding: 62px 20px 20px;
+    color: #fff;
+}
+.ep-pick-destination { color: #f0c744; }
+.ep-pick-destination i { color: #f0c744; }
+.ep-pick-content h3 { color: #fff; font-size: clamp(1.22rem, 1.8vw, 1.55rem); }
+.ep-pick-meta { border-color: rgba(255, 255, 255, .28); color: rgba(255, 255, 255, .82); }
+.ep-pick-meta span:first-child { color: #fff; }
+.ep-pick-price,
+.ep-pick-price small { color: rgba(255, 255, 255, .82); }
+.ep-pick-price del { color: rgba(255, 255, 255, .68); }
+.ep-pick-price .ep-sale-amount { color: #ff6969; }
+.ep-pick-enquire { border-color: #f0c744; background: #f0c744; color: #173d29; }
+.ep-pick-enquire:hover { border-color: #ffda58; background: #ffda58; }
+.ep-pick-view { color: #fff; }
+.ep-pick-view:hover { color: #f0c744; }
+.ep-pick-actions a:focus-visible,
+.ep-pick-image:focus-visible { outline-color: #f0c744; }
+@media (max-width: 620px) {
+    .ep-pick-card,
+    .ep-pick-content { min-height: 410px; }
+    .ep-pick-content { padding: 62px 18px 18px; }
 }
 
 /* Final card overrides keep Featured Safari Experiences aligned with Top Picks. */
