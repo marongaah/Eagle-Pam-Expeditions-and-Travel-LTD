@@ -4,14 +4,16 @@
     var packages = {
         mara3: {
             title: "3 Days Masai Mara Safari",
+            days: 3,
             price: "$850",
-            priceLabel: "Low season $850 · Peak season $1,385 per person",
+            seasonalPrices: [["Low season", 850], ["Peak season", 1385]],
             image: "migration 1.avif",
             href: "3-day-masai-mara-safari-kenya",
             description: "Search for the Big Five on game drives across the Mara's open savannah."
         },
         migration5: {
             title: "5-Day Kenya 4x4 Migration Safari Adventure",
+            days: 5,
             price: "$1,390",
             image: "p4.webp",
             href: "5-days-4x4-migration-safari.html",
@@ -26,6 +28,7 @@
         },
         amboseli3: {
             title: "3 Days Amboseli Safari",
+            days: 3,
             price: "$650",
             image: "p2.jpg",
             href: "3-days-amboseli-budget-group-safari.html",
@@ -40,6 +43,7 @@
         },
         kenyaBudget5: {
             title: "5 Days Kenya Budget 4x4 Jeep Camping Safari",
+            days: 5,
             price: "$1,370",
             image: "amboseli1.avif",
             href: "5-days-kenya-budget-safari.html",
@@ -47,6 +51,7 @@
         },
         nakuru4: {
             title: "4 Days Kenya Budget 4x4 Safari",
+            days: 4,
             price: "$1,300",
             image: "potraite1.jpg",
             href: "4-days-kenya-budget-4x4-safari.html",
@@ -96,6 +101,7 @@
         },
         samburu3: {
             title: "3 Days Samburu Safari",
+            days: 3,
             price: "$840",
             image: "p1.jpg",
             href: "3-days-samburu-budget-group-safari.html",
@@ -110,6 +116,7 @@
         },
         mount4: {
             title: "Sirimon Summit: 4-Day Mount Kenya Trekking Adventure",
+            days: 4,
             price: "$1,350",
             image: "Mt1.jpg",
             href: "4-day-mount-kenya-trekking-adventure.html",
@@ -117,6 +124,7 @@
         },
         mount5: {
             title: "Conquer Mount Kenya: 5-Day Trek via Sirimon–Chogoria",
+            days: 5,
             price: "$1,550",
             image: "Mt2.jpg",
             href: "5-day-trek-sirimon-chogoria.html",
@@ -251,6 +259,21 @@
         });
     }
 
+    function offerLabel(trip) {
+        if (!Number.isFinite(trip.days) || trip.days >= 6) return esc(trip.priceLabel || ("From " + trip.price + " per person"));
+        var formatSale = function (amount) {
+            var discounted = Math.round(amount * 90) / 100;
+            var money = function (value) {
+                return "$" + value.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 });
+            };
+            return "<del>" + money(amount) + "</del> " + money(discounted);
+        };
+        var rates = trip.seasonalPrices
+            ? trip.seasonalPrices.map(function (season) { return esc(season[0]) + ": " + formatSale(season[1]); }).join(" · ")
+            : formatSale(Number(String(trip.price).replace(/[^0-9.]/g, "")));
+        return "10% off for enquiries by 30 June 2027 · " + rates + " per person";
+    }
+
     var base = document.body.getAttribute("data-base") || "../";
     var cards = destination.packages.map(function (packageKey) {
         var trip = packages[packageKey];
@@ -263,7 +286,7 @@
         return '<article class="featured-safari-card">' +
             '<img src="' + encodeURI(base + "assets/images/" + trip.image) + '" alt="" width="' + imageDimensions[trip.image][0] + '" height="' + imageDimensions[trip.image][1] + '" loading="lazy" decoding="async">' +
             '<div class="featured-safari-content">' +
-                '<span class="featured-safari-label">' + esc(trip.priceLabel || ("From " + trip.price + " per person")) + '</span>' +
+                '<span class="featured-safari-label">' + offerLabel(trip) + '</span>' +
                 '<h3>' + esc(trip.title) + '</h3>' +
                 '<p>' + esc(description) + '</p>' +
                 '<a class="featured-safari-link" href="' + base + 'safaris/' + encodeURIComponent(trip.href.replace(/\.html$/, "")).replace(/%2F/g, "/") + '">View safari</a>' +

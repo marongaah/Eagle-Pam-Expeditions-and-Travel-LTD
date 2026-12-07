@@ -102,14 +102,22 @@
         var pill = '<span class="pk-pill">' + (priv ? ICON_PERSON : ICON_SWAP) + esc(p.fmt) + "</span>";
         var feats = p.feats.map(function (f) { return "<li>" + ICON_CHECK + "<span>" + esc(f) + "</span></li>"; }).join("");
         var nights = p.d - 1;
+        var hasOffer = p.d < 6;
+        var salePrice = function (amount) {
+            return hasOffer
+                ? '<strong class="pk-sale-price"><del>' + money(amount) + '</del><span>' + money(Math.round(amount * 90) / 100) + '</span></strong>'
+                : '<strong>' + money(amount) + '</strong>';
+        };
         var priceMarkup = p.seasons
             ? '<span class="pk-label">Seasonal pricing</span><div class="pk-seasonal-prices">' +
                 p.seasons.map(function (season) {
-                    return '<span><span>' + esc(season[0]) + '</span><strong>' + money(season[1]) + '</strong></span>';
-                }).join("") + '</div><span class="pk-sub">per person</span>'
-            : '<span class="pk-label">From</span><span class="pk-big">' + money(p.p) + '</span><span class="pk-sub">' + (p.note || "per person") + "</span>";
+                    return '<span><span>' + esc(season[0]) + '</span>' + salePrice(season[1]) + '</span>';
+                }).join("") + '</div><span class="pk-sub">' + (hasOffer ? 'per person · 10% off for enquiries by 30 June 2027' : 'per person') + '</span>'
+            : '<span class="pk-label">From</span><span class="pk-big">' +
+                (hasOffer ? '<del>' + money(p.p) + '</del> ' + money(Math.round(p.p * 90) / 100) : money(p.p)) +
+                '</span><span class="pk-sub">' + (hasOffer ? '10% off for enquiries received by 30 June 2027' : (p.note || "per person")) + "</span>";
         return '<article class="pk-card"><a class="pk-card-link" href="' + BASE + "safaris/" + (p.href === "3-days-mara.html" ? "3-day-masai-mara-safari-kenya" : p.href.replace(/\.html$/, "")) + '">' +
-            '<div class="pk-card-img"><img src="' + img + '" alt="' + esc(p.t) + '" loading="lazy"><span class="pk-badge">' + esc(p.badge) + "</span></div>" +
+            '<div class="pk-card-img"><img src="' + img + '" alt="' + esc(p.t) + '" loading="lazy"><span class="pk-badge">' + esc(p.badge) + "</span>" + (hasOffer ? '<span class="pk-offer-badge">10% OFF · ENQUIRE BY 30 JUN 2027</span>' : "") + "</div>" +
             '<div class="pk-card-body">' + pill +
             '<div class="pk-loc">' + esc(p.loc) + "</div>" +
             '<h3 class="pk-title">' + esc(p.t) + "</h3>" +

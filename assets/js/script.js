@@ -389,6 +389,7 @@ function initTourSelection() {
     const params = new URLSearchParams(window.location.search);
 
     const tour = params.get("tour");
+    const requestedDays = Number(params.get("days"));
 
     const destinationField =
         document.getElementById("destination") ||
@@ -398,6 +399,11 @@ function initTourSelection() {
 
         destinationField.value = tour;
 
+    }
+
+    const daysField = document.getElementById("days");
+    if (daysField && Number.isInteger(requestedDays) && requestedDays >= 1 && requestedDays <= 90) {
+        daysField.value = String(requestedDays);
     }
 
     const travelDate = document.getElementById("date");
@@ -638,7 +644,12 @@ function initHomeTripFinder() {
             matchTitle.textContent = title;
 
             const details = document.createElement("span");
-            details.textContent = `${card.dataset.tripDays} days · From ${card.querySelector(".tour-footer h4")?.textContent.trim() || "See itinerary"} per person`;
+            const tripDays = Number(card.dataset.tripDays);
+            const listedPrice = Number(card.dataset.tripPrice);
+            const displayedPrice = tripDays < 6 && listedPrice > 0
+                ? `$${(Math.round(listedPrice * 90) / 100).toLocaleString("en-US", { minimumFractionDigits: listedPrice * 0.9 % 1 ? 2 : 0, maximumFractionDigits: 2 })} · 10% off for enquiries by 30 June 2027`
+                : card.querySelector(".tour-footer h4")?.textContent.trim() || "See itinerary";
+            details.textContent = `${tripDays} days · From ${displayedPrice} per person`;
 
             const arrow = document.createElement("i");
             arrow.className = "fa-solid fa-arrow-right";
@@ -854,11 +865,19 @@ function initPackageBookingCta() {
             "'": "&#39;"
         })[character]);
 
-        const cards = selected.map((item) => `
+        const cards = selected.map((item) => {
+            const offerPrice = (amount) => item.days < 6
+                ? `<strong class="ep-card-sale"><del>$${amount.toLocaleString("en-US")}</del><span>$${(Math.round(amount * 90) / 100).toLocaleString("en-US", { minimumFractionDigits: amount * 0.9 % 1 ? 2 : 0, maximumFractionDigits: 2 })}</span></strong>`
+                : `<strong>$${amount.toLocaleString("en-US")}</strong>`;
+            const offerTerms = item.days < 6
+                ? `<small>10% off for enquiries received by 30 June 2027</small>`
+                : `<small>per person</small>`;
+            return `
             <article class="package-card featured-package-card">
                 <div class="card-image">
                     <img src="../assets/images/${escapeHTML(item.image)}" alt="" width="${imageDimensions[item.image][0]}" height="${imageDimensions[item.image][1]}" loading="lazy" decoding="async">
                     <span class="badge">${escapeHTML(item.badge)}</span>
+                    ${item.days < 6 ? '<span class="badge ep-card-offer-badge">10% OFF · THROUGH JUNE 2027</span>' : ""}
                 </div>
                 <div class="package-info">
                     <div class="package-top">
@@ -873,14 +892,15 @@ function initPackageBookingCta() {
                     <div class="package-footer">
                         <div class="price">
                             ${item.seasonalPrices
-                                ? `<small>Seasonal pricing</small>${item.seasonalPrices.map(([season, amount]) => `<span class="seasonal-price"><span>${escapeHTML(season)}</span><strong>$${amount.toLocaleString("en-US")}</strong></span>`).join("")}<small>per person</small>`
-                                : `<small>From per person</small><h4>$${item.price.toLocaleString("en-US")}</h4>`}
+                                ? `<small>Seasonal pricing</small>${item.seasonalPrices.map(([season, amount]) => `<span class="seasonal-price"><span>${escapeHTML(season)}</span>${offerPrice(amount)}</span>`).join("")}${offerTerms}`
+                                : `<small>${item.days < 6 ? "Discounted price · per person" : "From per person"}</small>${item.days < 6 ? offerPrice(item.price) : `<h4>$${item.price.toLocaleString("en-US")}</h4>`}${item.days < 6 ? offerTerms : ""}`}
                         </div>
                         <a class="card-btn" href="/safaris/${escapeHTML(item.href)}">View safari</a>
                     </div>
                 </div>
             </article>
-        `).join("");
+        `;
+        }).join("");
 
         existingSections.forEach((section) => section.remove());
 
@@ -983,21 +1003,46 @@ function initPackageBookingCta() {
     if (priceBox) {
         const currencyCode = priceBox.textContent.match(/\b(USD|KES|EUR|GBP)\b/)?.[1] || "USD";
         const formatAmount = (amount) => new Intl.NumberFormat("en-US", {
-            maximumFractionDigits: 0
+            minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+            maximumFractionDigits: 2
         }).format(amount);
         const parseAmount = (text) => {
             const amount = text.replace(/,/g, "").match(/\d+(?:\.\d+)?/)?.[0];
             return amount ? Number(amount) : null;
         };
-        const priceTiers = [...priceBox.querySelectorAll(".price-item")].map((item) => ({
-            name: item.querySelector("span")?.textContent.trim() || "",
-            price: parseAmount(item.querySelector("strong")?.textContent || "")
-        })).filter((tier) => tier.name && tier.price !== null);
+        const priceTiers = [...priceBox.querySelectorAll(".price-item")].map((item) => {
+            const discount = item.querySelector(".ep-discount-rate");
+            return {
+                name: item.querySelector("span")?.textContent.trim() || "",
+                price: parseAmount(discount?.querySelector("span")?.textContent || item.querySelector("strong")?.textContent || ""),
+                originalPrice: parseAmount(discount?.querySelector("del")?.textContent || "")
+            };
+        }).filter((tier) => tier.name && tier.price !== null);
+
+        const createPriceDisplay = (amount, originalPrice) => {
+            const display = document.createElement("strong");
+            if (originalPrice !== null && originalPrice > amount) {
+                const original = document.createElement("del");
+                original.textContent = `${currencyCode} ${formatAmount(originalPrice)}`;
+                const discounted = document.createElement("span");
+                discounted.textContent = `${currencyCode} ${formatAmount(amount)}`;
+                display.className = "ep-discount-rate";
+                display.append(original, discounted);
+            } else {
+                display.textContent = `${currencyCode} ${formatAmount(amount)}`;
+            }
+            return display;
+        };
 
         if (!priceTiers.length) {
-            const price = parseAmount(priceBox.querySelector("h2")?.textContent || "");
+            const discount = priceBox.querySelector(".ep-discount-rate");
+            const price = parseAmount(discount?.querySelector("span")?.textContent || priceBox.querySelector("h2")?.textContent || "");
             if (price !== null) {
-                priceTiers.push({ name: packageTitle, price });
+                priceTiers.push({
+                    name: packageTitle,
+                    price,
+                    originalPrice: parseAmount(discount?.querySelector("del")?.textContent || "")
+                });
             }
         }
 
@@ -1021,19 +1066,19 @@ function initPackageBookingCta() {
                 const priceItem = createElement("div", "price-item");
                 priceItem.append(
                     createElement("span", "", tier.name),
-                    createElement("strong", "", `${currencyCode} ${formatAmount(tier.price)}`)
+                    createPriceDisplay(tier.price, tier.originalPrice)
                 );
                 priceList.append(priceItem);
             });
             priceHeader.append(priceList, createElement("p", "", "Per Person Sharing"));
         } else {
-            priceHeader.append(
-                createElement("span", "price-label", "From"),
-                createElement("h2", "package-price-amount", selectedTier
-                    ? `${currencyCode} ${formatAmount(selectedTier.price)}`
-                    : "Contact us"),
-                createElement("p", "", "per person")
-            );
+            const priceAmount = createElement("h2", "package-price-amount");
+            if (selectedTier) priceAmount.append(createPriceDisplay(selectedTier.price, selectedTier.originalPrice));
+            else priceAmount.textContent = "Contact us";
+            priceHeader.append(createElement("span", "price-label", "From"), priceAmount, createElement("p", "", "per person"));
+        }
+        if (priceTiers.some((tier) => tier.originalPrice !== null && tier.originalPrice > tier.price)) {
+            priceHeader.append(createElement("p", "ep-discount-terms", "10% off for enquiries received by 30 June 2027."));
         }
         priceBox.replaceChildren(priceHeader);
 
@@ -1178,7 +1223,7 @@ function initPackageBookingCta() {
                 optionPrice.textContent = `${currencyCode} ${formatAmount(tier.price)}`;
                 const amountHeading = priceHeader.querySelector(".package-price-amount");
                 if (amountHeading) {
-                    amountHeading.textContent = `${currencyCode} ${formatAmount(tier.price)}`;
+                    amountHeading.replaceChildren(createPriceDisplay(tier.price, tier.originalPrice));
                 }
             }
 
