@@ -4431,6 +4431,126 @@ textarea:focus {
     }
 }
 
+/* Story-led offer feature in This Week's Top Picks */
+.ep-pick-feature {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 390px;
+    max-width: 1500px;
+    align-items: flex-end;
+    overflow: hidden;
+    margin: 0 auto 26px;
+    border: 1px solid rgba(212, 160, 23, .32);
+    border-radius: 24px;
+    background: #173d29;
+    box-shadow: 0 16px 42px rgba(27, 54, 36, .16);
+}
+.ep-pick-feature::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(14, 36, 24, .94) 0%, rgba(18, 48, 31, .82) 43%, rgba(18, 39, 27, .12) 100%), linear-gradient(0deg, rgba(13, 31, 21, .76), transparent 65%);
+    content: "";
+}
+.ep-pick-feature-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+}
+.ep-pick-feature-content {
+    width: min(100%, 940px);
+    padding: clamp(30px, 5vw, 62px);
+    color: #fff;
+}
+.ep-pick-feature-offer {
+    position: absolute;
+    top: 24px;
+    right: 26px;
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #f0c744;
+    color: #26351f;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .075em;
+}
+.ep-pick-feature-kicker {
+    margin: 0 0 9px;
+    color: #f0c744;
+    font-size: .78rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+}
+.ep-pick-feature-content h3 {
+    max-width: 760px;
+    margin: 0 0 12px;
+    color: #fff;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.08;
+}
+.ep-pick-feature-copy {
+    max-width: 690px;
+    margin: 0;
+    color: rgba(255, 255, 255, .9);
+    font-size: clamp(.96rem, 1.5vw, 1.12rem);
+    line-height: 1.7;
+}
+.ep-pick-feature-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 22px;
+}
+.ep-pick-feature-bottom p {
+    flex: 1 1 330px;
+    margin: 0;
+    color: rgba(255, 255, 255, .82);
+    font-size: .88rem;
+    line-height: 1.6;
+}
+.ep-pick-feature-bottom a {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 19px;
+    border: 1px solid #f0c744;
+    border-radius: 999px;
+    background: #f0c744;
+    color: #173d29;
+    font-size: .88rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform .2s ease, background .2s ease;
+}
+.ep-pick-feature-bottom a:hover { transform: translateY(-2px); background: #ffda58; }
+.ep-pick-feature-bottom a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 620px) {
+    .ep-pick-feature { min-height: 440px; margin-bottom: 20px; border-radius: 18px; }
+    .ep-pick-feature::after { background: linear-gradient(0deg, rgba(14, 36, 24, .97) 0%, rgba(18, 48, 31, .82) 55%, rgba(18, 39, 27, .1) 100%); }
+    .ep-pick-feature-image { object-position: center; }
+    .ep-pick-feature-content { padding: 82px 22px 24px; }
+    .ep-pick-feature-offer { top: 16px; right: 16px; left: 16px; justify-content: center; font-size: 10px; }
+    .ep-pick-feature-content h3 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+    .ep-pick-feature-bottom { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ep-pick-feature-bottom a { transition: none; }
+    .ep-pick-feature-bottom a:hover { transform: none; }
+}
+
 /* Final card overrides keep Featured Safari Experiences aligned with Top Picks. */
 .tours .tours-container { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1600px; }
 .tours .tour-card { border: 1px solid #eae6dc; border-radius: 20px; box-shadow: 0 12px 34px rgba(35,48,37,.08); transition: transform 220ms ease, box-shadow 220ms ease; }

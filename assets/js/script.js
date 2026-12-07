@@ -700,7 +700,7 @@ function initHomeDiscounts() {
             const terms = document.createElement("small");
             terms.className = "ep-home-discount-terms";
             terms.textContent = "10% off for enquiries received by 30 June 2027";
-            priceDetails.append(terms);
+            priceDetails.insertBefore(terms, priceHeading);
         }
     });
 }

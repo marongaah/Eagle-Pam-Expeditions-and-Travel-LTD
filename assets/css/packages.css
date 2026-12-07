@@ -2541,3 +2541,15 @@ select:focus-visible {
     .pk-grid { grid-template-columns: 1fr; }
     .pk-results-bar { flex-direction: column; align-items: flex-start; }
 }
+
+/* Keep price and duration blocks balanced on laptop-sized package cards. */
+@media (min-width: 961px) and (max-width: 1440px) {
+    .pk-card-body { padding: 18px 18px 20px; }
+    .pk-card-foot { grid-template-columns: minmax(0, 1.1fr) minmax(82px, .9fr); }
+    .pk-card-foot > div + div { padding-left: 14px; }
+    .pk-label { font-size: 10.5px; letter-spacing: .08em; }
+    .pk-big { font-size: clamp(21px, 1.7vw, 24px); }
+    .pk-seasonal-prices strong { font-size: 16px; }
+    .pk-seasonal-prices .pk-sale-price span { font-size: 17px; }
+    .pk-sale-price del { font-size: 11px; }
+}
