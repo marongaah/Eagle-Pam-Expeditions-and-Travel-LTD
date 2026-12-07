@@ -3249,7 +3249,6 @@ textarea:focus {
     }
 }
 
-
 /* WIDE SAFARI CARDS */
 .tours .tours-container {
     display: grid !important;
@@ -4430,4 +4429,42 @@ textarea:focus {
     .ep-pick-actions a {
         transition: none;
     }
+}
+
+/* Final card overrides keep Featured Safari Experiences aligned with Top Picks. */
+.tours .tours-container { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1600px; }
+.tours .tour-card { border: 1px solid #eae6dc; border-radius: 20px; box-shadow: 0 12px 34px rgba(35,48,37,.08); transition: transform 220ms ease, box-shadow 220ms ease; }
+.tours .tour-card:hover { transform: translateY(-5px); box-shadow: 0 20px 42px rgba(35,48,37,.14); }
+.tours .tour-image { height: auto; aspect-ratio: 1.55 / 1; }
+.tours .tour-image img { height: 100%; min-height: 0; }
+.tours .tour-image::after { display: none; }
+.tours .tour-image .tour-badge { top: 14px; right: 14px; left: auto; padding: 6px 11px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; background: rgba(24,69,42,.93); font-size: 10px; letter-spacing: .06em; }
+.tours .tour-offer-badge { position: absolute; z-index: 2; bottom: 14px; left: 14px; max-width: calc(100% - 28px); padding: 7px 11px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; background: rgba(24,69,42,.95); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .04em; line-height: 1.35; }
+.tours .tour-info > .tour-location { display: block; margin: 0 0 10px; color: #8b6b21; font-size: 12px; font-weight: 600; letter-spacing: .025em; line-height: 1.5; text-transform: none; }
+.tours .tour-info > .tour-location i { margin-right: 4px; color: #9a7417; }
+.tours .tour-info { padding: 12px 22px 22px; }
+.tours .tour-info h3 { margin-bottom: 10px; color: #203d2b; font-family: "Playfair Display", Georgia, serif; font-size: 23px; line-height: 1.25; }
+.tours .tour-rating { display: none; }
+.tours .tour-meta { margin-top: auto; padding: 12px 0; border-top: 1px solid #eeeae1; }
+.tours .tour-meta span { padding: 0; background: transparent; }
+.tours .tour-info p { margin: 0 0 12px; color: #716e65; font-size: 15px; line-height: 1.65; }
+.tours .tour-includes { gap: 6px 12px; margin: 4px 0 12px; padding-top: 12px; border-top: 0; }
+.tours .tour-footer { align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #eeeae1; }
+.tours .tour-footer h4 { color: #203d2b; font-size: 23px; }
+.tours .tour-footer h4 .ep-home-sale-amount { color: #c62828; }
+.tours .tour-actions { gap: 10px; }
+.tours .tour-wa { width: auto; min-height: 44px; padding: 0 15px; gap: 8px; border-radius: 999px; background: #1e5631; color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+.tours .tour-wa:hover { background: #164327; }
+.tours .tour-btn { padding: 0 2px; background: transparent; color: #1e5631; font-size: 14px; }
+.tours .tour-btn:hover { background: transparent; color: #9a7417; }
+.tours .tour-actions a:focus-visible { outline: 3px solid #d4a017; outline-offset: 3px; }
+@media (min-width: 993px) and (max-width: 1250px) { .tours .tours-container { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 601px) and (max-width: 992px) { .tours .tours-container { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+    .tours { padding: 42px 16px; }
+    .tours .tours-container { grid-template-columns: 1fr; gap: 18px; }
+    .tours .tour-image { aspect-ratio: 1.55 / 1; }
+    .tours .tour-info { padding: 12px 18px 18px; }
+    .tours .tour-info h3 { font-size: 21px; }
+    .tours .tour-footer { align-items: flex-start; }
 }

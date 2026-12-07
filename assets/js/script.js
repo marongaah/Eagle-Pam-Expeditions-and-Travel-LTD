@@ -687,6 +687,14 @@ function initHomeDiscounts() {
         discounted.textContent = formatPrice(Math.round(listedPrice * 90) / 100);
         priceHeading.replaceChildren(original, discounted);
 
+        const image = card.querySelector(".tour-image");
+        if (image && !image.querySelector(".tour-offer-badge")) {
+            const badge = document.createElement("span");
+            badge.className = "tour-offer-badge";
+            badge.textContent = "10% OFF · ENQUIRE BY 30 JUNE 2027";
+            image.append(badge);
+        }
+
         const priceDetails = priceHeading.parentElement;
         if (priceDetails && !priceDetails.querySelector(".ep-home-discount-terms")) {
             const terms = document.createElement("small");

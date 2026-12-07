@@ -118,21 +118,25 @@
                 p.seasons.map(function (season) {
                     return '<span><span>' + esc(season[0]) + '</span>' + salePrice(season[1]) + '</span>';
                 }).join("") + '</div>'
-            : '<span class="pk-label">From</span><span class="pk-big">' +
-                (hasOffer ? '<del>' + money(p.p) + '</del> ' + money(Math.round(p.p * 90) / 100) : money(p.p)) +
-                '</span><span class="pk-sub">' + (p.note ? esc(p.note) + " · per person" : "per person") + "</span>";
-        return '<article class="pk-card"><a class="pk-card-link" href="' + BASE + "safaris/" + (p.href === "3-days-mara.html" ? "3-day-masai-mara-safari-kenya" : p.href.replace(/\.html$/, "")) + '">' +
-            '<div class="pk-card-img"><img src="' + img + '" alt="' + esc(p.t) + '" loading="lazy"><span class="pk-badge">' + esc(p.badge) + "</span>" + (hasOffer ? '<span class="pk-offer-badge">10% OFF · ENQUIRE BY 30 JUN 2027</span>' : "") + "</div>" +
+            : '<span class="pk-label">From · per person</span><span class="pk-big">' +
+                (hasOffer ? '<del>' + money(p.p) + '</del><span class="pk-sale-amount">' + money(Math.round(p.p * 90) / 100) + '</span>' : money(p.p)) +
+                '</span><span class="pk-sub">' + (p.note ? esc(p.note) : "Per person") + "</span>";
+        var safariHref = BASE + "safaris/" + (p.href === "3-days-mara.html" ? "3-day-masai-mara-safari-kenya" : p.href.replace(/\.html$/, ""));
+        var enquiryHref = BASE + "plan-your-safari?tour=" + encodeURIComponent(p.t) + "&amp;days=" + p.d;
+        return '<article class="pk-card">' +
+            '<a class="pk-card-img-link" href="' + safariHref + '" aria-label="View ' + esc(p.t) + '"><div class="pk-card-img"><img src="' + img + '" alt="' + esc(p.t) + '" loading="lazy" decoding="async"><span class="pk-badge">' + esc(p.badge) + "</span>" + (hasOffer ? '<span class="pk-offer-badge">10% OFF · ENQUIRE BY 30 JUN 2027</span>' : "") + "</div></a>" +
             '<div class="pk-card-body">' + pill +
             '<div class="pk-loc">' + esc(p.loc) + "</div>" +
-            '<h3 class="pk-title">' + esc(p.t) + "</h3>" +
+            '<h3 class="pk-title"><a href="' + safariHref + '">' + esc(p.t) + "</a></h3>" +
             '<div class="pk-season">' + esc(p.season) + "</div>" +
             '<ul class="pk-feats">' + feats + "</ul>" +
             '<div class="pk-card-foot">' +
             '<div class="pk-price-cell">' + priceMarkup + "</div>" +
             '<div><span class="pk-label">Duration</span><span class="pk-big">' + p.d + ' days</span><span class="pk-sub">' + nights + " nights</span></div>" +
             "</div>" +
-            "</div></a></article>";
+            (hasOffer ? '<p class="pk-offer-terms">10% off for enquiries received by 30 June 2027</p>' : "") +
+            '<div class="pk-card-actions"><a class="pk-enquire-button" href="' + enquiryHref + '">Enquire Now</a><a class="pk-view-link" href="' + safariHref + '">View Safari <span aria-hidden="true">→</span></a></div>' +
+            "</div></article>";
     }
 
     function renderChips() {
