@@ -4643,7 +4643,7 @@ textarea:focus {
 }
 
 /* Final card overrides keep Featured Safari Experiences aligned with Top Picks. */
-.tours .tours-container { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1600px; }
+.tours .tours-container { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 1600px; }
 .tours .tour-card { border: 1px solid #eae6dc; border-radius: 20px; box-shadow: 0 12px 34px rgba(35,48,37,.08); transition: transform 220ms ease, box-shadow 220ms ease; }
 .tours .tour-card:hover { transform: translateY(-5px); box-shadow: 0 20px 42px rgba(35,48,37,.14); }
 .tours .tour-image { height: auto; aspect-ratio: 1.55 / 1; }
